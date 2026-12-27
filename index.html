@@ -4,37 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mane Sail</title>
-<style>
-  body { margin: 0 auto; max-width: 44rem; padding: 2.5rem 1.25rem; font: 1.125rem/1.6 system-ui, sans-serif; color: #14283c; background: #f6f9fb; text-align: center; }
-  h1 { margin: 0 0 1rem; font-size: 3rem; line-height: 1.1; }
-  h2 { margin: 0 0 .25rem; font-size: 1.375rem; }
-  .schedule { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 2rem; }
-  .schedule section { padding: 1.25rem .75rem; background: #fff; border: 1px solid #c9d8e4; border-radius: .5rem; }
-  .schedule p { margin: 0; }
-  p { margin: 0 0 .5rem; }
-  img { display: block; max-width: 100%; height: auto; margin: 2.5rem auto 0; }
-</style>
+<meta name="description" content="A pony cruise at Easter 2027 where Finnish and Swedish bronies meet up.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-<main>
-  <h1>Mane Sail</h1>
-  <p>Please wait, website under construction. But the rough schedule is:</p>
+<div class="sea" aria-hidden="true"><img src="images/background.png" width="2600" height="2838" alt=""></div>
 
-  <div class="schedule">
-  <section>
-  <h2>Finns</h2>
-  <p>Helsinki-Stockholm-Helsinki<br>
-  <strong>Fri 26.3 16:00 - Sun 28.3 10:00</strong></p>
-  </section>
+<header class="top">
+  <nav class="tabs" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="activities.html">Activities</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
 
-  <section>
-  <h2>Swedes</h2>
-  <p>Stockholm-Helsinki-Stockholm<br>
-  <strong>Sat 27.3 16:00 - Mon 29.3 10:00</strong></p>
-  </section>
-  </div>
+<main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Mane Sail</h1>
+        <p>Mane Sail is a pony cruise at Easter 2027 where Finnish and Swedish bronies can meet up! People from other countries are welcome too!</p>
+        <p>This is a meetup where we make a group order to get cabins next to each other.</p>
+        <p class="dates">26–29 March 2027, Helsinki ⇄ Stockholm</p>
+        <a class="button" href="tickets.html">Buy tickets here</a>
+      </div>
+      <figure class="photo bare tilt"><img src="images/ship.png" width="1280" height="720" alt="Ponies in fancy outfits on the deck of a purple and gold airship"></figure>
+    </div>
 
-  <img src="under_construction.png" alt="Under construction" width="809" height="741">
+    <section class="paper" id="route">
+      <h2>Route</h2>
+      <dl class="trips">
+        <div><dt class="finn">Finns</dt><dd><span>Fri 26 March 16:15 –</span> <span>Sun 28 March 10:30</span></dd></div>
+        <div><dt class="swede">Swedes</dt><dd><span>Sat 27 March 16:00 –</span> <span>Mon 29 March 10:00</span></dd></div>
+      </dl>
+
+      <img class="map" src="images/map.jpg" width="828" height="332" alt="Map of the Baltic Sea showing the ferry route from Helsinki to Stockholm via Mariehamn">
+
+      <div class="route">
+        <p class="port"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M3 5 Q20 2 39 4 L40 27 Q22 30 4 27Z" fill="#1d6fb0" stroke="#0a3340" stroke-width="2" stroke-linejoin="round"/><path d="M4 16 Q20 14 39 15.5 M15 4 Q14 16 15.5 28" fill="none" stroke="#f5c518" stroke-width="5"/></svg> Stockholm</p>
+        <p class="port"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M3 5 Q20 2 39 4 L40 27 Q22 30 4 27Z" fill="#fff" stroke="#0a3340" stroke-width="2" stroke-linejoin="round"/><path d="M4 16 Q20 14 39 15.5 M15 4 Q14 16 15.5 28" fill="none" stroke="#1d5fb4" stroke-width="5"/></svg> Helsinki</p>
+
+        <div class="stop right">
+          <h3>Friday 26 March</h3>
+          <p class="holiday">Good Friday, public holiday</p>
+          <p class="time">Boarding <b>16:15</b></p>
+          <p class="finn">Finns hop on</p>
+        </div>
+        <div class="leg toleft" style="grid-column:1;grid-row:2">
+          <p class="finn">Finns</p>
+          <svg viewBox="0 0 240 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+            <path class="f" pathLength="1" d="M232 48 C150 48 92 70 84 146"/>
+            <path class="f head" pathLength="1" d="M75.5 131 L84 146 L95.4 133"/>
+          </svg>
+        </div>
+
+        <div class="stop left">
+          <h3>Saturday 27 March</h3>
+          <p class="time">Arrives <b>10:00</b></p>
+          <p>Boarding <b>16:00</b></p>
+          <p class="swede">Swedes hop on</p>
+        </div>
+        <div class="leg toright">
+          <p><span class="finn">Finns</span> &amp; <span class="swede">Swedes</span><br>together!</p>
+          <svg viewBox="0 0 240 160" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+            <path class="f" pathLength="1" d="M8 40 C98 40 160 66 169 146"/>
+            <path class="f head" pathLength="1" d="M157.5 133 L169 146 L177.4 131"/>
+            <path class="s" pathLength="1" d="M8 62 C84 62 133 80 141 146"/>
+            <path class="s head" pathLength="1" d="M129.4 133 L141 146 L149.2 131"/>
+          </svg>
+        </div>
+
+        <div class="stop right">
+          <h3>Sunday 28 March</h3>
+          <p class="time">Arrives <b>10:30</b></p>
+          <p class="finn">Finns hop off</p>
+          <p>Departs <b>16:45</b></p>
+        </div>
+        <div class="leg toleft" style="grid-column:1;grid-row:4">
+          <p class="swede">Swedes</p>
+          <svg viewBox="0 0 240 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+            <path class="s" pathLength="1" d="M232 48 C150 48 92 70 84 146"/>
+            <path class="s head" pathLength="1" d="M75.5 131 L84 146 L95.4 133"/>
+          </svg>
+        </div>
+
+        <div class="stop left">
+          <h3>Monday 29 March</h3>
+          <p class="holiday">Easter Monday, public holiday</p>
+          <p class="time">Arrives <b>10:00</b></p>
+          <p class="swede">Swedes hop off</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pair">
+      <section class="paper alt">
+        <h2>Tickets</h2>
+        <h3>Being part of the group order</h3>
+        <p><strong>70 €</strong> for a place in a 4-person cabin for two nights. If you or your group would like a private cabin, a whole 4-person cabin is <strong>280 €</strong>. Sign up by <strong>7 February 2027</strong>.</p>
+        <p><a class="button" href="tickets.html">Buy tickets here</a></p>
+        <h3>Buying a cabin directly from Tallink</h3>
+        <p>You can always join late or choose a different cabin type by buying it directly from the <a href="https://www.tallink.com/">Tallink website</a>. Our group order only ensures that the cabins are next to each other. If you buy your own cabin, <a href="https://docs.google.com/forms/d/e/1FAIpQLSchJ9EYpfmkjkOFJmI-yLGjngcmOCblao2HROhLZZdM7R9ikg/viewform?usp=dialog">tell us you’re coming</a>.</p>
+      </section>
+      <figure class="photo"><img src="images/cabin_promenade.jpg" width="711" height="374" loading="lazy" alt="A bright cabin with a bay window, two beds and a fold-down bunk"><figcaption>Promenade cabin on Tallink Silja Symphony</figcaption></figure>
+    </div>
+
+    <div class="pair">
+      <section class="paper">
+        <h2>Cabin arrangements</h2>
+        <p>There will be a shared Google Sheet for planning who shares a cabin with whom, along with a “pick random” option. In practice, the cabin arrangement doesn’t matter much, as you’ll be hanging out with others and hopping between cabins most of the time.</p>
+        <h2>Programme</h2>
+        <p>The programme and activities are organised by the attendees. If you wish to put something up on the bulletin board, tell us, and we will add it to the <a href="activities.html">activities</a> section.</p>
+      </section>
+      <section class="sticky">
+        <h2>Other notes</h2>
+        <ul>
+          <li>Food is a bit pricey on board, so it’s good to bring something with you.</li>
+          <li>Cabin decoration is highly encouraged! Bring posters, plushies and party lights.</li>
+          <li>Remember to take your passport or ID.</li>
+        </ul>
+      </section>
+    </div>
 </main>
+
+<footer class="wrap">
+  <p>Contact: tolva / modus_ponens (@tolvanea) on Discord, or email <a href="mailto:manesail@pm.me">manesail@pm.me</a></p>
+</footer>
 </body>
 </html>
