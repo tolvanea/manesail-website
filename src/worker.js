@@ -5,12 +5,12 @@
 import { isProfane } from "./profanity.js";
 
 const BOARDS = {
-  free: { perPerson: 10, text: 280, images: false, filter: true },
-  shitpost: { perPerson: 30, text: 1000, images: true, filter: false },
+  free: { perPerson: 10, text: 280, images: false, filter: true, dropOldest: false },
+  shitpost: { perPerson: 30, text: 1000, images: true, filter: false, dropOldest: true },
 };
 const TITLE_MAX = 60;
 const IMAGE_MAX = 512 * 1024;
-const NOTES_PER_BOARD = 300;
+const NOTES_PER_BOARD = 300; // after this, dropOldest decides if the oldest note goes or the new one is refused
 const IMAGES_TOTAL = 500; // about 350 MB, and the free database holds 500 MB
 const YEAR = 365 * 24 * 3600;
 
@@ -95,7 +95,7 @@ async function addNote(request, env, cookies) {
     `SELECT (SELECT COUNT(*) FROM notes WHERE board = ?1) AS total,
             (SELECT COUNT(*) FROM notes WHERE board = ?1 AND author = ?2) AS own`).bind(board, person).first();
   if (count.own >= rules.perPerson) throw new Refusal(409, `You already have ${rules.perPerson} notes here. Delete one to add another.`);
-  if (count.total >= NOTES_PER_BOARD) throw new Refusal(409, "The board is full!");
+  if (count.total >= NOTES_PER_BOARD && !rules.dropOldest) throw new Refusal(409, "The board is full!");
   if (image) await checkImageRoom(env);
 
   const id = crypto.randomUUID();
@@ -103,8 +103,20 @@ async function addNote(request, env, cookies) {
     ...(image ? [insertImage(env, image)] : []),
     env.DB.prepare("INSERT INTO notes (id, board, title, text, image, author, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
       .bind(id, board, title, text, image?.id ?? null, person, Date.now()),
+    ...(rules.dropOldest ? dropOldestNotes(env, board) : []),
   ]);
   return json({ id }, 201, [cookie("me", token, YEAR)]);
+}
+
+// Deletes the notes that no longer fit on the board, with their images and reports.
+function dropOldestNotes(env, board) {
+  const extra = (column) =>
+    `(SELECT ${column} FROM notes WHERE board = ?1 ORDER BY created DESC, rowid DESC LIMIT -1 OFFSET ${NOTES_PER_BOARD})`;
+  return [
+    `DELETE FROM reports WHERE note IN ${extra("id")}`,
+    `DELETE FROM images WHERE id IN ${extra("image")}`,
+    `DELETE FROM notes WHERE id IN ${extra("id")}`,
+  ].map((sql) => env.DB.prepare(sql).bind(board));
 }
 
 async function editNote(request, env, id, person) {
