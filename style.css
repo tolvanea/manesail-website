@@ -130,11 +130,39 @@ main > section, .pair > section { margin-bottom: 2.75rem; }
 .ticket::before { content: ""; position: absolute; inset: .8rem auto .8rem 1.5rem; border-left: 3px dashed var(--ink-soft); }
 .own .ticket { margin: 1.25rem 0 1.75rem; }
 .direct { font-size: 1.75rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
-.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 2.5rem; background: #c79a62; border: 10px solid var(--boat); border-radius: 8px; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: start; padding: 2.5rem; background: #c79a62; border: 10px solid var(--boat); border-radius: 8px; }
 .note { position: relative; padding: 2.2rem 1.3rem 1.5rem; background: var(--sand); box-shadow: 0 8px 12px -7px rgb(50 25 5 / .7); }
 .note:nth-child(odd) { transform: rotate(-1.8deg); }
 .note:nth-child(even) { transform: rotate(1.4deg); background: var(--foam); }
 .note::before { content: ""; position: absolute; top: .6rem; left: 50%; width: 1rem; height: 1rem; margin-left: -.5rem; border-radius: 50%; background: #c8372d; box-shadow: 1px 3px 2px rgb(50 25 5 / .4); }
+
+.note h3 { font-size: 1.6rem; }
+.note { overflow-wrap: anywhere; min-width: 0; }
+.note .text { white-space: pre-line; }
+.note img { width: 100%; margin-bottom: 1rem; }
+.note-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; margin-top: 1rem; font-size: 1rem; color: var(--ink-soft); }
+.note-foot time { margin-right: auto; }
+.plain { padding: .3rem 0; border: 0; background: none; color: #17519c; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.plain:disabled { color: var(--ink-soft); text-decoration: none; cursor: default; }
+.reports { color: #a3241b; font-weight: 700; }
+.board-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.25rem; }
+.board-head p, .admin-bar { padding: .4rem 1.2rem; background: var(--paper); border-radius: var(--wobble); }
+.board-message { grid-column: 1 / -1; justify-self: center; padding: .6rem 1.4rem; background: var(--sand); }
+.admin-bar { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: baseline; margin-bottom: 1.5rem; border: 2px solid var(--ink); }
+button.button { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+button.button:disabled { opacity: .6; cursor: default; }
+
+.note-form { width: min(100% - 2rem, 34rem); padding: 2rem; border: 0; background: var(--sand); color: var(--ink); box-shadow: 0 16px 40px -8px rgb(10 51 64 / .7); }
+.note-form::backdrop { background: rgb(10 51 64 / .55); }
+.note-form label { display: block; margin-bottom: .75rem; font-weight: 700; }
+.note-form :is(input:not([type=checkbox]), textarea) { display: block; width: 100%; margin-top: .25rem; padding: .55rem .75rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); color: inherit; font: 400 1.125rem/1.45 Cantarell, "Trebuchet MS", sans-serif; }
+.note-form textarea { resize: vertical; }
+.note-form p { margin-bottom: .75rem; }
+.note-form .count { margin-top: -.5rem; text-align: right; font-size: 1rem; }
+.note-form .hint { font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+.note-form .error { color: #a3241b; font-weight: 700; }
+.note-form .error:empty, .note-form .website, .note-form [hidden] { display: none; }
+.form-buttons { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.25rem; }
 
 .paper.about { max-width: 48rem; }
 .about h2:not(:first-child) { margin-top: 2.25rem; }

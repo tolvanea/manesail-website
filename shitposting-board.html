@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden shitposting board – Mane Sail</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script src="notes.js" defer></script>
+</head>
+<body>
+<div class="sea" aria-hidden="true"><img src="images/background.png" width="2600" height="2838" alt=""></div>
+
+<header class="top">
+  <nav class="tabs" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="activities.html">Activities</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+    <div class="page-title"><h1>Hidden shitposting board</h1><p>You found it. Back to the <a href="activities.html">serious activities</a>?</p></div>
+
+    <section>
+      <div class="board-head">
+        <p>Images are welcome. Keep it legal, and be nice to each other.</p>
+        <button class="button" type="button" data-add>Add a note</button>
+      </div>
+      <div class="board" data-board="shitpost" data-max="1000" aria-live="polite"><p class="board-message">Loading the notes…</p></div>
+      <noscript><p>The notes need JavaScript to show up.</p></noscript>
+    </section>
+</main>
+
+<footer class="wrap">
+  <p>Contact: tolva / modus_ponens (@tolvanea) on Discord, or email <a href="mailto:manesail@pm.me">manesail@pm.me</a></p>
+</footer>
+
+<!-- Used for both adding and editing a note -->
+<dialog class="note-form" aria-labelledby="form-title">
+  <form method="dialog" novalidate>
+    <h2 id="form-title">Add a note</h2>
+    <label>Title <input name="title" maxlength="60" autocomplete="off"></label>
+    <label>Text <textarea name="text" rows="6" maxlength="1000"></textarea></label>
+    <p class="count" aria-live="off"></p>
+    <label>Image (optional) <input name="image" type="file" accept="image/jpeg,image/png,image/avif,.jpg,.jpeg,.png,.avif"></label>
+    <p class="hint">JPG, PNG or AVIF, at most 512 kB. Larger pictures are shrunk automatically.</p>
+    <label class="check"><input name="removeImage" type="checkbox"> Remove the current image</label>
+    <label class="website" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="error" role="alert"></p>
+    <p class="hint">Everyone can see the note. A cookie remembers that it is yours, so you can edit or delete it only in this browser.</p>
+    <div class="form-buttons"><button class="button" type="submit">Post</button><button class="plain" type="button" data-cancel>Cancel</button></div>
+  </form>
+</dialog>
+</body>
+</html>

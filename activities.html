@@ -7,6 +7,7 @@
 <meta name="description" content="The bulletin board for activities on the Mane Sail cruise.">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
+<script src="notes.js" defer></script>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><img src="images/background.png" width="2600" height="2838" alt=""></div>
@@ -23,16 +24,43 @@
 <main class="wrap">
     <div class="page-title"><h1>Activities</h1><p>Activities are organised by the attendees, so if you have something in mind, hit us up!</p></div>
 
-    <!-- The bulletin board: copy one <div class="note"> to add an activity -->
-    <section class="board">
-      <div class="note"><h2>Non-stop pony music games</h2><p>In cabin “heppahytti”</p></div>
-      <div class="note"><h2>DJ set by prowox</h2><p>Saturday night</p></div>
-      <div class="note"><h2>Spa</h2><p>(Paid separately 14 €)</p></div>
+    <!-- Confirmed activities: copy one <div class="note"> to add an activity -->
+    <section>
+      <h2>Confirmed</h2>
+      <div class="board">
+        <div class="note"><h3>Non-stop pony music games</h3><p>In cabin “heppahytti”</p></div>
+        <div class="note"><h3>DJ set by prowox</h3><p>Saturday night</p></div>
+        <div class="note"><h3>Spa</h3><p>(Paid separately 14 €)</p></div>
+      </div>
+    </section>
+
+    <!-- Anyone can add notes here: see notes.js and src/worker.js -->
+    <section>
+      <div class="board-head">
+        <div><h2>Free edit</h2><p>Please do not shitpost, do it on this <a href="shitposting-board.html">board</a> instead.</p></div>
+        <button class="button" type="button" data-add>Add a note</button>
+      </div>
+      <div class="board" data-board="free" data-max="280" aria-live="polite"><p class="board-message">Loading the notes…</p></div>
+      <noscript><p>The notes need JavaScript to show up.</p></noscript>
     </section>
 </main>
 
 <footer class="wrap">
   <p>Contact: tolva / modus_ponens (@tolvanea) on Discord, or email <a href="mailto:manesail@pm.me">manesail@pm.me</a></p>
 </footer>
+
+<!-- Used for both adding and editing a note -->
+<dialog class="note-form" aria-labelledby="form-title">
+  <form method="dialog" novalidate>
+    <h2 id="form-title">Add a note</h2>
+    <label>Title <input name="title" maxlength="60" autocomplete="off"></label>
+    <label>Text <textarea name="text" rows="6" maxlength="280"></textarea></label>
+    <p class="count" aria-live="off"></p>
+    <label class="website" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="error" role="alert"></p>
+    <p class="hint">Everyone can see the note. A cookie remembers that it is yours, so you can edit or delete it only in this browser.</p>
+    <div class="form-buttons"><button class="button" type="submit">Post</button><button class="plain" type="button" data-cancel>Cancel</button></div>
+  </form>
+</dialog>
 </body>
 </html>

@@ -1,0 +1,15 @@
+{
+  "name": "manesail-website",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Keep request logs off: the admin link has the key in its address.
+  "observability": { "enabled": false },
+  // The website files are this folder, except those listed in .assetsignore
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*", "/admin/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "manesail-notes", "database_id": "93c8f1b4-8d94-457f-ba8c-64f6bce6fa06" }],
+  // Per visitor address: posting, editing, reporting and trying admin keys
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "2717", "simple": { "limit": 10, "period": 60 } }]
+  // The admin key is a secret called ADMIN_KEY, set in the Cloudflare dashboard. Never write it here.
+}
