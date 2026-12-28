@@ -140,6 +140,9 @@ main > section, .pair > section { margin-bottom: 2.75rem; }
 .note { overflow-wrap: anywhere; min-width: 0; }
 .note .text { white-space: pre-line; }
 .note img { width: 100%; margin-bottom: 1rem; }
+.note.only-image { padding: .6rem; }
+.note.only-image img { margin: 0; }
+.note.only-image .note-foot { margin-top: .4rem; }
 .note-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .9rem; margin-top: 1rem; font-size: 1rem; color: var(--ink-soft); }
 .note-foot time { margin-right: auto; }
 .plain { padding: .3rem 0; border: 0; background: none; color: #17519c; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

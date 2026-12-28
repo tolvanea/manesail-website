@@ -36,8 +36,10 @@ function button(label, action) {
 }
 
 function noteCard(note, admin) {
-  const card = make("article", { className: "note" }, make("h3", { textContent: note.title }));
-  if (note.image) card.append(make("img", { src: `/api/images/${note.image}`, alt: `Image of the note “${note.title}”`, loading: "lazy" }));
+  const name = note.title ? `the note “${note.title}”` : "this image";
+  const card = make("article", { className: note.title || note.text ? "note" : "note only-image" });
+  if (note.title) card.append(make("h3", { textContent: note.title }));
+  if (note.image) card.append(make("img", { src: `/api/images/${note.image}`, alt: note.title ? `Image of ${name}` : "Image without a title", loading: "lazy" }));
   if (note.text) card.append(make("p", { className: "text", textContent: note.text }));
 
   const day = new Date(note.created);
@@ -51,13 +53,13 @@ function noteCard(note, admin) {
   }
   if (note.mine) foot.append(button("Edit", (b) => { b.disabled = false; openForm(note); }));
   if (note.mine || admin) foot.append(button("Delete", async (b) => {
-    if (!confirm(`Delete the note “${note.title}”?`)) { b.disabled = false; return; }
+    if (!confirm(`Delete ${name}?`)) { b.disabled = false; return; }
     await call(`notes/${note.id}`, { method: "DELETE" });
     await load();
   }));
   if (!note.mine && !admin) {
     const report = button(note.reported ? "Reported" : "Report", async (b) => {
-      if (!confirm(`Report the note “${note.title}” to the organiser?`)) { b.disabled = false; return; }
+      if (!confirm(`Report ${name} to the organiser?`)) { b.disabled = false; return; }
       await call(`notes/${note.id}/report`, { method: "POST" });
       b.textContent = "Reported";
     });

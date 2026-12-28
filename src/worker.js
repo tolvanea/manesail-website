@@ -5,12 +5,11 @@
 import { isProfane } from "./profanity.js";
 
 const BOARDS = {
-  free: { text: 280, images: false, filter: true },
-  shitpost: { text: 1000, images: true, filter: false },
+  free: { perPerson: 10, text: 280, images: false, filter: true },
+  shitpost: { perPerson: 30, text: 1000, images: true, filter: false },
 };
 const TITLE_MAX = 60;
 const IMAGE_MAX = 512 * 1024;
-const NOTES_PER_PERSON = 10; // on one board
 const NOTES_PER_BOARD = 300;
 const IMAGES_TOTAL = 500; // about 350 MB, and the free database holds 500 MB
 const YEAR = 365 * 24 * 3600;
@@ -95,7 +94,7 @@ async function addNote(request, env, cookies) {
   const count = await env.DB.prepare(
     `SELECT (SELECT COUNT(*) FROM notes WHERE board = ?1) AS total,
             (SELECT COUNT(*) FROM notes WHERE board = ?1 AND author = ?2) AS own`).bind(board, person).first();
-  if (count.own >= NOTES_PER_PERSON) throw new Refusal(409, `You already have ${NOTES_PER_PERSON} notes here. Delete one to add another.`);
+  if (count.own >= rules.perPerson) throw new Refusal(409, `You already have ${rules.perPerson} notes here. Delete one to add another.`);
   if (count.total >= NOTES_PER_BOARD) throw new Refusal(409, "The board is full!");
   if (image) await checkImageRoom(env);
 
@@ -162,7 +161,8 @@ function readTexts(form, rules, hasImage) {
     .replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   const title = clean("title").replace(/\s+/g, " ");
   const text = clean("text");
-  if (!title) throw new Refusal(400, "The note needs a title.");
+  // A picture can stand alone, but text needs a title.
+  if (!title && (text || !hasImage)) throw new Refusal(400, "The note needs a title.");
   if (!text && !hasImage) throw new Refusal(400, "The note needs some text.");
   if (title.length > TITLE_MAX) throw new Refusal(400, `The title can be at most ${TITLE_MAX} characters.`);
   if (text.length > rules.text) throw new Refusal(400, `The text can be at most ${rules.text} characters.`);
