@@ -115,8 +115,10 @@ function count() {
 // Redraws the picture as a JPG that fits the limit. This also drops hidden details, such as where a photo was taken.
 async function prepareImage(file) {
   const small = file.size <= IMAGE_MAX;
-  if (small && /^image\/(png|avif)$/.test(file.type)) return file;
-  if (!/^image\/(jpeg|png|avif)$/.test(file.type)) throw new Error("The image has to be a JPG, PNG or AVIF file.");
+  if (small && /^image\/(png|avif|gif)$/.test(file.type)) return file;
+  // Redrawing would stop the animation
+  if (file.type === "image/gif") throw new Error("The GIF is too large. The limit is 512 kB.");
+  if (!/^image\/(jpeg|png|avif)$/.test(file.type)) throw new Error("The image has to be a JPG, PNG, AVIF or GIF file.");
   let picture;
   try { picture = await createImageBitmap(file); } catch { throw new Error("This browser could not open the image."); }
   for (const side of [1600, 1200, 800]) {

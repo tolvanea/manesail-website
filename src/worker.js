@@ -177,7 +177,7 @@ async function readImage(form, rules) {
   if (file.size > IMAGE_MAX) throw new Refusal(413, "The image can be at most 512 kB.");
   const bytes = new Uint8Array(await file.arrayBuffer());
   const type = imageType(bytes);
-  if (!type) throw new Refusal(415, "The image has to be a JPG, PNG or AVIF file.");
+  if (!type) throw new Refusal(415, "The image has to be a JPG, PNG, AVIF or GIF file.");
   return { id: crypto.randomUUID(), type, base64: bytes.toBase64() };
 }
 
@@ -186,6 +186,7 @@ function imageType(bytes) {
   const chars = (from, to) => String.fromCharCode(...bytes.subarray(from, to));
   if (chars(0, 3) === "\xff\xd8\xff") return "image/jpeg";
   if (chars(0, 8) === "\x89PNG\r\n\x1a\n") return "image/png";
+  if (/^GIF8[79]a$/.test(chars(0, 6))) return "image/gif";
   if (chars(4, 8) === "ftyp" && /avi[fs]/.test(chars(8, 40))) return "image/avif";
   return null;
 }

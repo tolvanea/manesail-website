@@ -22,11 +22,11 @@
 </header>
 
 <main class="wrap">
-    <div class="page-title"><h1>Hidden shitposting board</h1><p>You found it. Back to the <a href="activities.html">serious activities</a>?</p></div>
+    <div class="page-title"><h1>Hidden shitposting board</h1></div>
 
     <section>
       <div class="board-head">
-        <p>Images are welcome. Keep it legal, and be nice to each other.</p>
+        <p>Be nice and keep it sfw.</p>
         <button class="button" type="button" data-add>Add a note</button>
       </div>
       <div class="board" data-board="shitpost" data-max="1000" aria-live="polite"><p class="board-message">Loading the notes…</p></div>
@@ -45,12 +45,12 @@
     <label>Title <input name="title" maxlength="60" autocomplete="off"></label>
     <label>Text <textarea name="text" rows="6" maxlength="1000"></textarea></label>
     <p class="count" aria-live="off"></p>
-    <label>Image (optional) <input name="image" type="file" accept="image/jpeg,image/png,image/avif,.jpg,.jpeg,.png,.avif"></label>
-    <p class="hint">JPG, PNG or AVIF, at most 512 kB. Larger pictures are shrunk automatically. A picture alone needs no title.</p>
+    <label>Image (optional) <input name="image" type="file" accept="image/jpeg,image/png,image/avif,image/gif,.jpg,.jpeg,.png,.avif,.gif"></label>
+    <p class="hint">JPG, PNG, AVIF or GIF, at most 512 kB. Larger pictures are shrunk, except GIFs.</p>
     <label class="check"><input name="removeImage" type="checkbox"> Remove the current image</label>
     <label class="website" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
     <p class="error" role="alert"></p>
-    <p class="hint">Everyone can see the note. A cookie remembers that it is yours, so you can edit or delete it only in this browser.</p>
+    <p class="hint">Everyone can see the note. You can edit or delete your post from this browser session.</p>
     <div class="form-buttons"><button class="button" type="submit">Post</button><button class="plain" type="button" data-cancel>Cancel</button></div>
   </form>
 </dialog>
