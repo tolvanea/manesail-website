@@ -115,9 +115,9 @@ main > section, .pair > section { margin-bottom: 2.75rem; }
 .will-draw path { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: 0; }
 .will-draw.drawn path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .9s ease-in-out, opacity .01s; }
 .will-draw.drawn .head { transition-duration: .3s, .01s; transition-delay: .8s; }
-/* The map is a framed print, held up by two pieces of tape */
-.map { position: relative; margin: .5rem 0 2.5rem; padding: .7rem; background: #fff; transform: rotate(-.7deg); box-shadow: 0 10px 22px -10px rgb(10 51 64 / .65), 0 0 0 1px rgb(10 51 64 / .12); }
-.map img { width: 100%; background: #bfe6f5; }
+/* The map is drawn on a sheet of grid paper, held up by two pieces of tape. The sea in the picture is transparent, so the grid shows through */
+.map { position: relative; margin: .5rem 0 2.5rem; padding: .7rem; background: linear-gradient(#c3dcea 1px, transparent 1px) -1px -1px / 1.1rem 1.1rem, linear-gradient(90deg, #c3dcea 1px, #fff 1px) -1px -1px / 1.1rem 1.1rem; transform: rotate(-.7deg); box-shadow: 0 10px 22px -10px rgb(10 51 64 / .65), 0 0 0 1px rgb(10 51 64 / .12); }
+.map img { width: 100%; }
 .map::before, .map::after { content: ""; position: absolute; top: -.8rem; width: clamp(4rem, 13%, 6.5rem); height: 1.7rem; background: rgb(236 220 150 / .88); box-shadow: 0 2px 3px rgb(10 51 64 / .2); }
 .map::before { left: 7%; transform: rotate(-5deg); }
 .map::after { right: 7%; transform: rotate(4deg); }
