@@ -76,7 +76,7 @@ function showAdminBar(reported) {
   const bar = make("div", { className: "admin-bar" },
     make("strong", { textContent: "Admin mode" }),
     make("a", { href: "activities.html", textContent: `Free edit: ${reported.free ?? 0} reported` }),
-    make("a", { href: "shitposting-board.html", textContent: `Shitposting: ${reported.shitpost ?? 0} reported` }),
+    make("a", { href: "shitpost.html", textContent: `Shitposting: ${reported.shitpost ?? 0} reported` }),
     button("Leave admin mode", async () => { await call("admin/leave", { method: "POST" }); await load(); }));
   document.querySelector(".page-title").after(bar);
 }
